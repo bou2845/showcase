@@ -36,3 +36,22 @@
     transform: rotate(360deg);
   }
 }
+
+.path-slider__path {
+  stroke: rgba(255, 255, 255, 0.5);
+}
+
+#divText {
+  position: absolute;
+  color:white;
+  top:0;
+  left: 5em;
+  width: 25%;
+}
+#pTitle {
+  font-weight: bold;
+  font-size: 5em;
+}
+#pDesc {
+  font-size:1.2em
+}
