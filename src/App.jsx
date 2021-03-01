@@ -6,11 +6,36 @@ import { DragControls } from "three/examples/jsm/controls/DragControls";
 import SpriteText from 'three-spritetext';
 import * as THREE from "three";
 import './App.css';
-import busteGLB from './3Dmodel/buste.glb'
+import busteGLB from './3Dmodel/busteopti2.glb'
 class App extends React.Component {
 
+  constructor() {
+    super();
+    this.state = {
+      width: window.innerWidth,
+    };
+  }
+
+
+  componentWillMount() {
+    window.addEventListener('resize', this.handleWindowSizeChange);
+  }
+  
+  // make sure to remove the listener
+  // when the component is not mounted anymore
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.handleWindowSizeChange);
+  }
+  
+  handleWindowSizeChange = () => {
+    this.setState({ width: window.innerWidth });
+  };
 
   componentDidMount() {
+
+    if (window.innerWidth >= 500) {
+
+    
     var tagetList = []
 
     var titleTab = [
@@ -24,6 +49,12 @@ class App extends React.Component {
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum."
+    ]
+    var urlsTab = [
+      "http://thot.boudinski.com",
+      "http://spectra.boudinski.com",
+      "https://ko-notes.herokuapp.com",
+      "http://super-mirror.boudinski.com"
     ]
     //scene
     var scene = new THREE.Scene();
@@ -64,6 +95,13 @@ class App extends React.Component {
       scene.add(mesh);
       objects.push(mesh);
     }
+
+    window.addEventListener('resize', function() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize( window.innerWidth, window.innerHeight );
+   });
 
     // var sphere1 = new THREE.Mesh(geometry, material);
     // var sphere2 = new THREE.Mesh(geometry, material);
@@ -169,8 +207,63 @@ class App extends React.Component {
     const rectLightHelper6 = new RectAreaLightHelper(rectLight6);
     rectLight6.add(rectLightHelper6);
 
+    class TextScramble {
+      constructor(el) {
+        this.el = el
+        this.chars = '!<>-_\\/[]{}—=+*^?#________'
+        this.update = this.update.bind(this)
+      }
+      setText(newText) {
+        const oldText = this.el.innerText
+        const length = newText.length
+        const promise = new Promise((resolve) => this.resolve = resolve)
+        this.queue = []
+        for (let i = 0; i < length; i++) {
+          const from = oldText[i] || ''
+          const to = newText[i] || ''
+          const start = Math.floor(Math.random() * 40)
+          const end = start + Math.floor(Math.random() * 40)
+          this.queue.push({ from, to, start, end })
+        }
+        cancelAnimationFrame(this.frameRequest)
+        this.frame = 0
+        this.update()
+        return promise
+      }
+      update() {
+        let output = ''
+        let complete = 0
+        for (let i = 0, n = this.queue.length; i < n; i++) {
+          let { from, to, start, end, char } = this.queue[i]
+          if (this.frame >= end) {
+            complete++
+            output += to
+          } else if (this.frame >= start) {
+            if (!char || Math.random() < 0.28) {
+              char = this.randomChar()
+              this.queue[i].char = char
+            }
+            output += `<span class="dud">${char}</span>`
+          } else {
+            output += from
+          }
+        }
+        this.el.innerHTML = output
+        if (complete === this.queue.length) {
+          this.resolve()
+        } else {
+          this.frameRequest = requestAnimationFrame(this.update)
+          this.frame += 0.6
+        }
+      }
+      randomChar() {
+        return this.chars[Math.floor(Math.random() * this.chars.length)]
+      }
+    }
+    
 
-    function createDESC(title, desc) {
+
+    function createDESC(title, desc, id) {
       if (document.getElementById("divText") != null) {
         document.getElementById("divText").removeChild(document.getElementById("pTitle"))
         document.getElementById("divText").removeChild(document.getElementById("pDesc"))
@@ -184,11 +277,42 @@ class App extends React.Component {
       var pDesc = document.createElement('p')
       pDesc.setAttribute("id", "pDesc")
       pDesc.innerHTML = desc
+      var btnStart = document.createElement('button')
+      btnStart.setAttribute("id", "btnStart")
+      const el = btnStart
+      const fx = new TextScramble(el)
+        fx.setText("LANCER LE PROGRAMME")
       container.appendChild(divText)
       divText.appendChild(pTitle)
       divText.appendChild(pDesc)
-
+      divText.appendChild(btnStart)
+      var url = urlsTab[id]
+      btnStart.addEventListener('click', function(){onbtnClick(url)}, false)
     }
+
+
+
+    function onbtnClick(url) {
+      var divBgBlack = document.createElement("div")
+      divBgBlack.setAttribute("id", "divBgBlack")
+      var divProgressBar = document.createElement("div")
+      divProgressBar.setAttribute("id", "divProgressBar")
+      var divProgressBarValue = document.createElement("div")
+      divProgressBarValue.setAttribute("id", "divProgressBarValue")
+      var pProgressBar = document.createElement("p")
+      pProgressBar.setAttribute("id", "pProgressBar")
+      pProgressBar.innerHTML = "INITIALISATION..."
+      container.appendChild(divBgBlack)
+      container.appendChild(divProgressBar)
+      divProgressBar.appendChild(divProgressBarValue)
+      divProgressBarValue.appendChild(pProgressBar)
+      setTimeout(function(){
+        window.open(url, "_blank")
+        divBgBlack.remove()
+        divProgressBar.remove()
+      }, 3000);
+    }
+
 
     function zoomOnObject(object){
 
@@ -234,7 +358,7 @@ class App extends React.Component {
           
           positionAnimCheck = false
           zoomOnObject(object)
-          createDESC(titleTab[object.id - 11], descTab[object.id - 11])
+          createDESC(titleTab[object.id - 11], descTab[object.id - 11], (object.id - 11))
         }
       }
 
@@ -268,7 +392,7 @@ class App extends React.Component {
         }
         i += 1
       }
-      u += 0.01
+      u += 0.008
 
 
     }
@@ -280,15 +404,27 @@ class App extends React.Component {
     }
     animate();
   }
+  }
   render() {
+    const { width } = this.state;
+    if (width <= 500) {
     return (
       <div>
-        <div id="container">
-
-        </div>
+        <p>Mobile</p>
 
       </div>
     );
+    }
+    else {
+      return(
+      <div>
+      <div id="container">
+
+      </div>
+
+    </div>
+      );
+    }
   }
 }
 
