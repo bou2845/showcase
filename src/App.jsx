@@ -1,216 +1,41 @@
 import React from 'react';
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
-<<<<<<< HEAD
-import {RectAreaLightHelper} from 'three/examples/jsm/helpers/RectAreaLightHelper'
-import { DragControls } from "three/examples/jsm/controls/DragControls";
-import logo from './logo.svg';
-=======
 import { RectAreaLightHelper } from 'three/examples/jsm/helpers/RectAreaLightHelper'
 import { DragControls } from "three/examples/jsm/controls/DragControls";
 import SpriteText from 'three-spritetext';
->>>>>>> a744ae7... add focus project and delete group
 import * as THREE from "three";
 import './App.css';
-import busteGLB from './3Dmodel/buste.glb'
+import busteGLB from './3Dmodel/busteopti2.glb'
 class App extends React.Component {
 
+  constructor() {
+    super();
+    this.state = {
+      width: window.innerWidth,
+    };
+  }
+
+
+  componentWillMount() {
+    window.addEventListener('resize', this.handleWindowSizeChange);
+  }
+  
+  // make sure to remove the listener
+  // when the component is not mounted anymore
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.handleWindowSizeChange);
+  }
+  
+  handleWindowSizeChange = () => {
+    this.setState({ width: window.innerWidth });
+  };
 
   componentDidMount() {
-<<<<<<< HEAD
-    var objects = [];
+
+    if (window.innerWidth >= 500) {
+
     
-    function rotationAnim() {
-      if (rotationAnimCheck == true) {
-        sphere1.rotation.x += 0.01;
-        sphere2.rotation.x -= 0.014;
-        sphere1.rotation.y += 0.01;
-        sphere2.rotation.y -= 0.015;
-        sphere3.rotation.x -= 0.01;
-        sphere3.rotation.y += 0.01;
-        sphere4.rotation.x -= 0.013;
-        sphere4.rotation.y -= 0.01;
-        sphere5.rotation.x += 0.012;
-        sphere5.rotation.y += 0.01;
-        groupSphere.rotation.y += 0.0035
-      }
-
-    }
-    function rd(min, max)
-    {
-     return Math.floor(Math.random() * (max - min + 1)) + min;
-    }
-  
-    // === THREE.JS CODE START ===
-    var scene = new THREE.Scene();
-
-
- 
-
-
-    scene.background = new THREE.Color(0x0);
-
-    var camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 10000);
-    camera.position.z = 12;
-    camera.position.y = 1;
-    scene.add(camera)
- 
-    var renderer = new THREE.WebGLRenderer();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setSize( window.innerWidth, window.innerHeight );
-    document.getElementById('container').appendChild(renderer.domElement);
-
-
-
-    //sphere
-    var material = new THREE.MeshStandardMaterial( { color: 0xffffff } );
-    var geometry = new THREE.DodecahedronBufferGeometry(0.5,0);
-
-    const sphere1 = new THREE.Mesh(geometry, material);
-    const sphere2 = new THREE.Mesh(geometry, material);
-    const sphere3 = new THREE.Mesh(geometry, material);
-    const sphere4 = new THREE.Mesh(geometry, material);
-    const sphere5 = new THREE.Mesh(geometry, material);
-    sphere1.position.set(2,3,0)
-    sphere2.position.set(0.5,3,2.06)
-    sphere3.position.set(0.5,3,-2.06)
-    sphere4.position.set(-1.5,3,-1.2)
-    sphere5.position.set(-1.5,3,1.2)
-    
-    objects.push(sphere1, sphere2, sphere3, sphere4, sphere5)
-    const groupSphere = new THREE.Group();
-    groupSphere.add(sphere1);
-    groupSphere.add(sphere2);
-    groupSphere.add(sphere3);
-    groupSphere.add(sphere4);
-    groupSphere.add(sphere5);
-    scene.add(groupSphere)
-    const busteMaterial = new THREE.MeshStandardMaterial( {roughness:0.1, metalness:0.5} );
-
-     const axesHelper = new THREE.AxesHelper( 10); scene.add( axesHelper );
-    scene.add(axesHelper)
-
-//-------------------------- début chargement des lumières--------------------------------------// début point light 1
-
-
-
-// fin point light 1// début point light 2
-
- var followLight = new THREE.SpotLight(0xffffff,2.3,20,7,1);
- followLight.position.set(camera.position);
-
-scene.add(followLight)
-var spotLightHelper = new THREE.SpotLightHelper(followLight)
-scene.add(spotLightHelper)
-const AmbientLight = new THREE.AmbientLight( 0xffffff,0.2);
-scene.add( AmbientLight );
-
-
-var color = 0x00ff00
-var width = 0.05;
-var height = 1000;
-var intensity = 70
-//milieu
-const rectLight1 = new THREE.RectAreaLight( color, intensity,  width, height );
-rectLight1.position.set( 0, 15, 0 );
-rectLight1.lookAt( 0, 0, 0 );
-scene.add( rectLight1 )
-const rectLightHelper1 = new RectAreaLightHelper( rectLight1 );
-rectLight1.add( rectLightHelper1 );
-const rectLight2 = new THREE.RectAreaLight( color, intensity,  width, height );
-rectLight2.position.set( 0, -8, 0 );
-rectLight2.lookAt( 0, 0, 0 );
-scene.add( rectLight2 )
-const rectLightHelper2 = new RectAreaLightHelper( rectLight2 );
-rectLight2.add( rectLightHelper2 );
-// droit
-const rectLight3 = new THREE.RectAreaLight( color, intensity,  width, height );
-rectLight3.position.set( 10, 15, 0 );
-rectLight3.lookAt( 10, 0, 0 );
-scene.add( rectLight3 )
-const rectLightHelper3 = new RectAreaLightHelper( rectLight3 );
-rectLight3.add( rectLightHelper3 );
-const rectLight4 = new THREE.RectAreaLight( color, intensity,  width, height );
-rectLight4.position.set( 10, -8, 0 );
-rectLight4.lookAt( 10, 0, 0 );
-scene.add( rectLight4 )
-const rectLightHelper4 = new RectAreaLightHelper( rectLight4);
-rectLight4.add( rectLightHelper4 );
-//gauche
-const rectLight5 = new THREE.RectAreaLight( color, intensity,  width, height );
-rectLight5.position.set( -10, 15, 0 );
-rectLight5.lookAt( -10, 0, 0 );
-scene.add( rectLight5 )
-const rectLightHelper5 = new RectAreaLightHelper( rectLight5 );
-rectLight5.add( rectLightHelper5 );
-const rectLight6 = new THREE.RectAreaLight( color, intensity,  width, height );
-rectLight6.position.set( -10, -8, 0 );
-rectLight6.lookAt( -10, 0, 0 );
-scene.add( rectLight6 )
-const rectLightHelper6 = new RectAreaLightHelper( rectLight6);
-rectLight6.add( rectLightHelper6 );
-//--------------------fin chargement des lumières--------------
-
-
-
-
-    var theModel;
-    const MODEL_PATH = busteGLB
-    var loader = new GLTFLoader();
-    loader.load(MODEL_PATH, function (gltf) {
-    
-      theModel = gltf.scene;
-    
-      // Dimensions du modèle 3D   
-      theModel.scale.set(.01, .01, .01);
-            
-      // Positionnement du modèle sur l'axe y  
-      theModel.position.set(-0.2,0,-0.5)
-      theModel.traverse( child => {
-        if ( child.material ) child.material = busteMaterial;
-        //child.material.metalness = 0 //pour mettre texture original
-    
-    } );
-      // Ajoute le modèle à la scène
-      scene.add(theModel);
-              
-      }, undefined, function (error) {
-              console.error(error)
-          });
-
-
-
-    var orbitControls = new OrbitControls(camera, renderer.domElement);
-    orbitControls.enableDamping = true;
-    orbitControls.dampingFactor = 0.1;
-    var counter = 0
-    var rdx = 0
-    const dragControls = new DragControls( objects, camera, renderer.domElement );
-		dragControls.addEventListener( 'dragstart', function () { orbitControls.enabled = false; } );
-    dragControls.addEventListener( 'drag' , function (event) { 
-    event.object.rotation.x =0
-    event.object.rotation.y = 0
-    groupSphere.rotation.y -= 0.0035
-  });
-		dragControls.addEventListener( 'dragend', function () { orbitControls.enabled = true; rotationAnimCheck =true } );
-    var rotationAnimCheck = true
-    function animate(){
-      orbitControls.update();
-      followLight.position.copy(camera.position ); 
-      requestAnimationFrame( animate );
-      // rdx = rd(0.09,0.15)
-      rotationAnim()
-      renderer.render( scene, camera );
-            }
-    animate();
-    // === THREE.JS EXAMPLE CODE END ===
-  }
-  render() {
-  return (
-    <div>
-      <div id="container"></div>
-    </div>
-=======
     var tagetList = []
 
     var titleTab = [
@@ -224,6 +49,12 @@ rectLight6.add( rectLightHelper6 );
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum."
+    ]
+    var urlsTab = [
+      "http://thot.boudinski.com",
+      "http://spectra.boudinski.com",
+      "https://ko-notes.herokuapp.com",
+      "http://super-mirror.boudinski.com"
     ]
     //scene
     var scene = new THREE.Scene();
@@ -264,6 +95,13 @@ rectLight6.add( rectLightHelper6 );
       scene.add(mesh);
       objects.push(mesh);
     }
+
+    window.addEventListener('resize', function() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize( window.innerWidth, window.innerHeight );
+   });
 
     // var sphere1 = new THREE.Mesh(geometry, material);
     // var sphere2 = new THREE.Mesh(geometry, material);
@@ -369,8 +207,63 @@ rectLight6.add( rectLightHelper6 );
     const rectLightHelper6 = new RectAreaLightHelper(rectLight6);
     rectLight6.add(rectLightHelper6);
 
+    class TextScramble {
+      constructor(el) {
+        this.el = el
+        this.chars = '!<>-_\\/[]{}—=+*^?#________'
+        this.update = this.update.bind(this)
+      }
+      setText(newText) {
+        const oldText = this.el.innerText
+        const length = newText.length
+        const promise = new Promise((resolve) => this.resolve = resolve)
+        this.queue = []
+        for (let i = 0; i < length; i++) {
+          const from = oldText[i] || ''
+          const to = newText[i] || ''
+          const start = Math.floor(Math.random() * 40)
+          const end = start + Math.floor(Math.random() * 40)
+          this.queue.push({ from, to, start, end })
+        }
+        cancelAnimationFrame(this.frameRequest)
+        this.frame = 0
+        this.update()
+        return promise
+      }
+      update() {
+        let output = ''
+        let complete = 0
+        for (let i = 0, n = this.queue.length; i < n; i++) {
+          let { from, to, start, end, char } = this.queue[i]
+          if (this.frame >= end) {
+            complete++
+            output += to
+          } else if (this.frame >= start) {
+            if (!char || Math.random() < 0.28) {
+              char = this.randomChar()
+              this.queue[i].char = char
+            }
+            output += `<span class="dud">${char}</span>`
+          } else {
+            output += from
+          }
+        }
+        this.el.innerHTML = output
+        if (complete === this.queue.length) {
+          this.resolve()
+        } else {
+          this.frameRequest = requestAnimationFrame(this.update)
+          this.frame += 0.6
+        }
+      }
+      randomChar() {
+        return this.chars[Math.floor(Math.random() * this.chars.length)]
+      }
+    }
+    
 
-    function createDESC(title, desc) {
+
+    function createDESC(title, desc, id) {
       if (document.getElementById("divText") != null) {
         document.getElementById("divText").removeChild(document.getElementById("pTitle"))
         document.getElementById("divText").removeChild(document.getElementById("pDesc"))
@@ -384,11 +277,42 @@ rectLight6.add( rectLightHelper6 );
       var pDesc = document.createElement('p')
       pDesc.setAttribute("id", "pDesc")
       pDesc.innerHTML = desc
+      var btnStart = document.createElement('button')
+      btnStart.setAttribute("id", "btnStart")
+      const el = btnStart
+      const fx = new TextScramble(el)
+        fx.setText("LANCER LE PROGRAMME")
       container.appendChild(divText)
       divText.appendChild(pTitle)
       divText.appendChild(pDesc)
-
+      divText.appendChild(btnStart)
+      var url = urlsTab[id]
+      btnStart.addEventListener('click', function(){onbtnClick(url)}, false)
     }
+
+
+
+    function onbtnClick(url) {
+      var divBgBlack = document.createElement("div")
+      divBgBlack.setAttribute("id", "divBgBlack")
+      var divProgressBar = document.createElement("div")
+      divProgressBar.setAttribute("id", "divProgressBar")
+      var divProgressBarValue = document.createElement("div")
+      divProgressBarValue.setAttribute("id", "divProgressBarValue")
+      var pProgressBar = document.createElement("p")
+      pProgressBar.setAttribute("id", "pProgressBar")
+      pProgressBar.innerHTML = "INITIALISATION..."
+      container.appendChild(divBgBlack)
+      container.appendChild(divProgressBar)
+      divProgressBar.appendChild(divProgressBarValue)
+      divProgressBarValue.appendChild(pProgressBar)
+      setTimeout(function(){
+        window.open(url, "_blank")
+        divBgBlack.remove()
+        divProgressBar.remove()
+      }, 3000);
+    }
+
 
     function zoomOnObject(object){
 
@@ -434,7 +358,7 @@ rectLight6.add( rectLightHelper6 );
           
           positionAnimCheck = false
           zoomOnObject(object)
-          createDESC(titleTab[object.id - 11], descTab[object.id - 11])
+          createDESC(titleTab[object.id - 11], descTab[object.id - 11], (object.id - 11))
         }
       }
 
@@ -468,7 +392,7 @@ rectLight6.add( rectLightHelper6 );
         }
         i += 1
       }
-      u += 0.01
+      u += 0.008
 
 
     }
@@ -480,16 +404,27 @@ rectLight6.add( rectLightHelper6 );
     }
     animate();
   }
+  }
   render() {
+    const { width } = this.state;
+    if (width <= 500) {
     return (
       <div>
-        <div id="container">
-
-        </div>
+        <p>Mobile</p>
 
       </div>
->>>>>>> a744ae7... add focus project and delete group
     );
+    }
+    else {
+      return(
+      <div>
+      <div id="container">
+
+      </div>
+
+    </div>
+      );
+    }
   }
 }
 
