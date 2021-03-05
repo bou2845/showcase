@@ -1,10 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-<<<<<<< HEAD
 import './index.scss';
-=======
-import './index.css';
->>>>>>> e57f25b15a0bf6843c1a760d828430e3f5503e49
 import App from './App.jsx';
 import reportWebVitals from './reportWebVitals';
 
