@@ -1,12 +1,16 @@
 import React from 'react';
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
+import {gsap} from "gsap" 
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
 import { RectAreaLightHelper } from 'three/examples/jsm/helpers/RectAreaLightHelper'
 import { DragControls } from "three/examples/jsm/controls/DragControls";
 import SpriteText from 'three-spritetext';
 import * as THREE from "three";
-import './App.css';
+import './App.scss';
 import busteGLB from './3Dmodel/busteopti2.glb'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import textureSphere from "./textures/textureDodecahedronTEST.png"
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons'
 class App extends React.Component {
 
   constructor() {
@@ -32,6 +36,10 @@ class App extends React.Component {
   };
 
   componentDidMount() {
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
 
     if (window.innerWidth >= 500) {
 
@@ -74,11 +82,15 @@ class App extends React.Component {
 
     //init text
 
-    // var text = new SpriteText('THOT', 0.5);
+    
+
+    // const texture = new THREE.TextureLoader().load( textureSphere );
+
 
     //init spheres
+    var textObjects = []
     var objects = [];
-    var material = new THREE.MeshStandardMaterial({ color: 0xffffff });
+    var material = new THREE.MeshStandardMaterial({ color: 0xFFFFFF });
     var geometry = new THREE.DodecahedronBufferGeometry(0.5, 0);
 
     const count = 5;
@@ -87,12 +99,18 @@ class App extends React.Component {
 
       const mesh = new THREE.Mesh(geometry, material);
 
+
       const t = i / count * 2 * Math.PI;
       t_val.push(t)
       mesh.position.x = Math.cos(t) * 3;
       mesh.position.y = 3
       mesh.position.z = Math.sin(t) * 3;
       scene.add(mesh);
+      // console.log(mesh.id);
+      // var text = new SpriteText(titleTab[(mesh.id - 11)/2], 0.25);
+      // text.position.set(mesh.position.x+1,mesh.position.y+1,mesh.position.z)
+      // scene.add(text)
+      // textObjects.push(text)
       objects.push(mesh);
     }
 
@@ -102,28 +120,6 @@ class App extends React.Component {
 
     renderer.setSize( window.innerWidth, window.innerHeight );
    });
-
-    // var sphere1 = new THREE.Mesh(geometry, material);
-    // var sphere2 = new THREE.Mesh(geometry, material);
-    // var sphere3 = new THREE.Mesh(geometry, material);
-    // var sphere4 = new THREE.Mesh(geometry, material);
-    // var sphere5 = new THREE.Mesh(geometry, material);
-    // sphere1.position.set(2,3,0)
-    // sphere2.position.set(0.5,3,2.06)
-    // sphere3.position.set(0.5,3,-2.06)
-    // sphere4.position.set(-1.5,3,-1.2)
-    // sphere5.position.set(-1.5,3,1.2)
-
-    // objects.push(sphere1, sphere2, sphere3, sphere4, sphere5)
-    // const groupSphere = new THREE.Group();
-    // groupSphere.add(text)
-    // scene.add(sphere1);
-    // scene.add(sphere2);
-    // scene.add(sphere3);
-    // scene.add(sphere4);
-    // scene.add(sphere5);
-    // tagetList.push(sphere1)
-    // scene.add(groupSphere)
     //init buste
     const busteMaterial = new THREE.MeshStandardMaterial({ roughness: 0.1, metalness: 0.5 });
     var theModel;
@@ -265,9 +261,8 @@ class App extends React.Component {
 
     function createDESC(title, desc, id) {
       if (document.getElementById("divText") != null) {
-        document.getElementById("divText").removeChild(document.getElementById("pTitle"))
-        document.getElementById("divText").removeChild(document.getElementById("pDesc"))
         document.getElementById("divText").remove()
+        document.getElementById("btnBack").style.display = "none"
       }
       var divText = document.createElement("div")
       divText.setAttribute("id", "divText")
@@ -286,13 +281,25 @@ class App extends React.Component {
       divText.appendChild(pTitle)
       divText.appendChild(pDesc)
       divText.appendChild(btnStart)
+
+      //btn retour
+      var btnBack =document.getElementById("btnBack")
+      btnBack.style.display = "block"
+      // var iconArrow = document.getElementById("iconArrow")
+      btnBack.addEventListener("click", onbtnBackClick)
+      //click
       var url = urlsTab[id]
-      btnStart.addEventListener('click', function(){onbtnClick(url)}, false)
+      btnStart.addEventListener('click', function(){onbtnStartClick(url)}, false)
     }
 
 
+    function onbtnBackClick() {
+      document.getElementById("divText").remove()
+      document.getElementById("btnBack").style.display = "none"
+      zoomOut()
+    }
 
-    function onbtnClick(url) {
+    function onbtnStartClick(url) {
       var divBgBlack = document.createElement("div")
       divBgBlack.setAttribute("id", "divBgBlack")
       var divProgressBar = document.createElement("div")
@@ -313,26 +320,63 @@ class App extends React.Component {
       }, 3000);
     }
 
+    var controls = new OrbitControls( camera, renderer.domElement );
+    controls.enabled = false;
+
+    function zoomOut(){
+      controls.enabled = true;
+      gsap.to( camera, {
+				duration: 1.5,
+        zoom: 1,
+				onUpdate: function () {
+          
+					camera.updateProjectionMatrix();
+          camera.position.y = 1
+				}
+			} );
+			
+			gsap.to( controls.target, {
+				duration: 2,
+				x: 0,
+				y: 0,
+				z: 0,
+				onUpdate: function () {
+				
+					controls.update();
+				
+				}
+      } );
+      controls.enabled = false;
+      positionAnimCheck = true;
+    }
+
 
     function zoomOnObject(object){
-
-          camera.position.set(object.position.x, object.position.y, object.position.z + 2)
-
-      camera.lookAt(object.position)
+      positionAnimCheck = false
+      controls.enabled = true;
+			gsap.to( camera, {
+				duration: 1.5,
+        zoom: 7,
+				onUpdate: function () {
+          
+					camera.updateProjectionMatrix();
+          camera.position.y = object.position.y
+				}
+			} );
+			
+			gsap.to( controls.target, {
+				duration: 1,
+				x: object.position.x,
+				y: object.position.y,
+				z: object.position.z,
+				onUpdate: function () {
+				
+					controls.update();
+				
+				}
+      } );
+      controls.enabled = false;
     }
-    // var orbitControls = new OrbitControls(camera, renderer.domElement);
-    // orbitControls.enableDamping = true;
-    // orbitControls.dampingFactor = 0.1;
-    // var counter = 0
-    // var rdx = 0
-    // const dragControls = new DragControls( objects, camera, renderer.domElement );
-    // dragControls.addEventListener( 'dragstart', function () { orbitControls.enabled = false; } );
-    // dragControls.addEventListener( 'drag' , function (event) { 
-    //   event.object.rotation.x =0
-    //   event.object.rotation.y = 0
-    //   groupSphere.rotation.y -= 0.0035
-    // });
-    // dragControls.addEventListener( 'dragend', function () { orbitControls.enabled = true; rotationAnimCheck =true } );
     var positionAnimCheck = true
 
     //mouse click
@@ -356,7 +400,7 @@ class App extends React.Component {
         console.log(object);
         if (object.id> 10 && object.id < 16) {
           
-          positionAnimCheck = false
+          
           zoomOnObject(object)
           createDESC(titleTab[object.id - 11], descTab[object.id - 11], (object.id - 11))
         }
@@ -364,14 +408,10 @@ class App extends React.Component {
 
       renderer.render(scene, camera);
     }
-
+    
     function animate() {
-      // orbitControls.update();
-      // followLight.position.copy(camera.position ); 
-      // text.position.set(sphere1.position.x+1.4, sphere1.position.y, sphere1.position.z)
-
+      
       requestAnimationFrame(animate);
-      // rdx = rd(0.09,0.15)
       rotationAnim()
       renderer.render(scene, camera);
     }
@@ -389,6 +429,7 @@ class App extends React.Component {
         if (positionAnimCheck == true) {
           object.position.x = Math.cos(t_val[i] + u) * 3;
           object.position.z = Math.sin(t_val[i] + u) * 3;
+          // textObjects[i].position.set(object.position.x+0.75, object.position.y+0.5, object.position.z)
         }
         i += 1
       }
@@ -419,9 +460,11 @@ class App extends React.Component {
       return(
       <div>
       <div id="container">
-
+        <button id="btnBack">
+          <span id="iconArrow"><FontAwesomeIcon icon={faArrowLeft} /></span>
+        </button>  
       </div>
-
+      
     </div>
       );
     }
