@@ -10,9 +10,12 @@
     "@testing-library/react": "^11.1.0",
     "@testing-library/user-event": "^12.1.10",
     "bootstrap": "^4.6.0",
+<<<<<<< HEAD
     "font-awesome": "^4.7.0",
     "gsap": "^3.6.0",
     "node-sass": "^4.14.1",
+=======
+>>>>>>> e57f25b15a0bf6843c1a760d828430e3f5503e49
     "react": "^17.0.1",
     "react-dom": "^17.0.1",
     "react-scripts": "4.0.1",
