@@ -43,7 +43,7 @@ class App extends React.Component {
 
     if (window.innerWidth >= 500) {
 
-    
+    var speed = 0.008
     var tagetList = []
 
     var titleTab = [
@@ -292,6 +292,7 @@ class App extends React.Component {
       btnStart.addEventListener('click', function(){onbtnStartClick(url)}, false)
     }
 
+    
 
     function onbtnBackClick() {
       document.getElementById("divText").remove()
@@ -400,9 +401,8 @@ class App extends React.Component {
         console.log(object);
         if (object.id> 10 && object.id < 16) {
           
-          
-          zoomOnObject(object)
-          createDESC(titleTab[object.id - 11], descTab[object.id - 11], (object.id - 11))
+          focusProject(object)
+
         }
       }
 
@@ -433,11 +433,30 @@ class App extends React.Component {
         }
         i += 1
       }
-      u += 0.008
+      u += speed
 
 
     }
 
+
+    function focusProject(project){
+        
+      if(project.position.z < 0){
+        speed = 0.08
+        setTimeout(function() {
+          speed = 0.008
+          zoomOnObject(project)
+          createDESC(titleTab[project.id - 11], descTab[project.id - 11], (project.id - 11))
+        }, 700);
+
+      }
+      else{
+        zoomOnObject(project)
+        createDESC(titleTab[project.id - 11], descTab[project.id - 11], (project.id - 11))
+      }
+    
+      
+    }
     function onDocumentMouseDown(event) {
 
       event.preventDefault();
