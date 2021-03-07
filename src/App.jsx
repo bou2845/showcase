@@ -1,16 +1,16 @@
-import React from 'react';
+import React, { createElement } from 'react';
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import {gsap} from "gsap" 
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
 import { RectAreaLightHelper } from 'three/examples/jsm/helpers/RectAreaLightHelper'
-import { DragControls } from "three/examples/jsm/controls/DragControls";
-import SpriteText from 'three-spritetext';
+import { CSS2DRenderer, CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import * as THREE from "three";
 import './App.scss';
 import busteGLB from './3Dmodel/busteopti2.glb'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import textureSphere from "./textures/textureDodecahedronTEST.png"
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons'
+import { text } from '@fortawesome/fontawesome-svg-core';
 class App extends React.Component {
 
   constructor() {
@@ -37,33 +37,93 @@ class App extends React.Component {
 
   componentDidMount() {
 
-    function sleep(ms) {
-      return new Promise(resolve => setTimeout(resolve, ms));
-    }
-
     if (window.innerWidth >= 500) {
 
     var speed = 0.008
     var tagetList = []
+    const nbImg = 5
+    const imagesTab = [
+      ["https://c4.wallpaperflare.com/wallpaper/600/919/630/digital-art-illustration-lofi-hd-wallpaper-preview.jpg", "https://wallpaperaccess.com/full/642865.jpg", "https://i.pinimg.com/originals/64/ed/d6/64edd6602a0772197f61915c99d20e85.jpg", "https://greepx.com/wp-content/uploads/2018/01/1515862796_541_lo-fi.jpg", "https://www.teahub.io/photos/full/198-1988812_lo-fi-wallpaper-4k.jpg"],
+      ["https://c4.wallpaperflare.com/wallpaper/600/919/630/digital-art-illustration-lofi-hd-wallpaper-preview.jpg", "https://wallpaperaccess.com/full/642865.jpg", "https://i.pinimg.com/originals/64/ed/d6/64edd6602a0772197f61915c99d20e85.jpg", "https://greepx.com/wp-content/uploads/2018/01/1515862796_541_lo-fi.jpg", "https://www.teahub.io/photos/full/198-1988812_lo-fi-wallpaper-4k.jpg"],
+      ["https://c4.wallpaperflare.com/wallpaper/600/919/630/digital-art-illustration-lofi-hd-wallpaper-preview.jpg", "https://wallpaperaccess.com/full/642865.jpg", "https://i.pinimg.com/originals/64/ed/d6/64edd6602a0772197f61915c99d20e85.jpg", "https://greepx.com/wp-content/uploads/2018/01/1515862796_541_lo-fi.jpg", "https://www.teahub.io/photos/full/198-1988812_lo-fi-wallpaper-4k.jpg"],
+      ["https://c4.wallpaperflare.com/wallpaper/600/919/630/digital-art-illustration-lofi-hd-wallpaper-preview.jpg", "https://wallpaperaccess.com/full/642865.jpg", "https://i.pinimg.com/originals/64/ed/d6/64edd6602a0772197f61915c99d20e85.jpg", "https://greepx.com/wp-content/uploads/2018/01/1515862796_541_lo-fi.jpg", "https://www.teahub.io/photos/full/198-1988812_lo-fi-wallpaper-4k.jpg"],
+      ["https://c4.wallpaperflare.com/wallpaper/600/919/630/digital-art-illustration-lofi-hd-wallpaper-preview.jpg", "https://wallpaperaccess.com/full/642865.jpg", "https://i.pinimg.com/originals/64/ed/d6/64edd6602a0772197f61915c99d20e85.jpg", "https://greepx.com/wp-content/uploads/2018/01/1515862796_541_lo-fi.jpg", "https://www.teahub.io/photos/full/198-1988812_lo-fi-wallpaper-4k.jpg"]
+    ]
 
-    var titleTab = [
+    const titleTab = [
       "Thot",
       "Spectra",
       "Ko-notes",
-      "SuperMirror"
+      "SuperMirror",
+      " "
     ]
-    var descTab = [
+    const descTab = [
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+      "Spectra est une application web qui devait répondre aux besoins d’une entreprise d’analyse de matériau qui cherchait à rendre plus accessibles leur base de plusieurs centaines de milliers d’analyses. Ce projet m’a permis d’apprendre à gérer un gros volume de tout données tout en le retransmettant le plus fidèlement et clairement possible.",
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum."
     ]
-    var urlsTab = [
+    const urlsTab = [
       "http://thot.boudinski.com",
       "http://spectra.boudinski.com",
       "https://ko-notes.herokuapp.com",
       "http://super-mirror.boudinski.com"
     ]
+
+    class TextScramble {
+      constructor(el) {
+        this.el = el
+        this.chars = '!<>-_\\/[]{}—=+*^?#________'
+        this.update = this.update.bind(this)
+      }
+      setText(newText) {
+        const oldText = this.el.innerText
+        const length = newText.length
+        const promise = new Promise((resolve) => this.resolve = resolve)
+        this.queue = []
+        for (let i = 0; i < length; i++) {
+          const from = oldText[i] || ''
+          const to = newText[i] || ''
+          const start = Math.floor(Math.random() * 40)
+          const end = start + Math.floor(Math.random() * 40)
+          this.queue.push({ from, to, start, end })
+        }
+        cancelAnimationFrame(this.frameRequest)
+        this.frame = 0
+        this.update()
+        return promise
+      }
+      update() {
+        let output = ''
+        let complete = 0
+        for (let i = 0, n = this.queue.length; i < n; i++) {
+          let { from, to, start, end, char } = this.queue[i]
+          if (this.frame >= end) {
+            complete++
+            output += to
+          } else if (this.frame >= start) {
+            if (!char || Math.random() < 0.28) {
+              char = this.randomChar()
+              this.queue[i].char = char
+            }
+            output += `<span class="dud">${char}</span>`
+          } else {
+            output += from
+          }
+        }
+        this.el.innerHTML = output
+        if (complete === this.queue.length) {
+          this.resolve()
+        } else {
+          this.frameRequest = requestAnimationFrame(this.update)
+          this.frame += 0.6
+        }
+      }
+      randomChar() {
+        return this.chars[Math.floor(Math.random() * this.chars.length)]
+      }
+    }
+
     //scene
     var scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0);
@@ -81,14 +141,14 @@ class App extends React.Component {
     document.addEventListener('mousedown', onDocumentMouseDown, false);
 
     //init text
-
+    var labelRenderer = new CSS2DRenderer();
+    labelRenderer.setSize( window.innerWidth, window.innerHeight );
+    labelRenderer.domElement.style.position = 'absolute';
+    labelRenderer.domElement.style.top = '0px';
+    container.appendChild( labelRenderer.domElement )
     
-
-    // const texture = new THREE.TextureLoader().load( textureSphere );
-
-
     //init spheres
-    var textObjects = []
+    var texts = []
     var objects = [];
     var material = new THREE.MeshStandardMaterial({ color: 0xFFFFFF });
     var geometry = new THREE.DodecahedronBufferGeometry(0.5, 0);
@@ -99,19 +159,35 @@ class App extends React.Component {
 
       const mesh = new THREE.Mesh(geometry, material);
 
-
       const t = i / count * 2 * Math.PI;
       t_val.push(t)
       mesh.position.x = Math.cos(t) * 3;
       mesh.position.y = 3
       mesh.position.z = Math.sin(t) * 3;
       scene.add(mesh);
-      // console.log(mesh.id);
-      // var text = new SpriteText(titleTab[(mesh.id - 11)/2], 0.25);
-      // text.position.set(mesh.position.x+1,mesh.position.y+1,mesh.position.z)
-      // scene.add(text)
-      // textObjects.push(text)
+
+
+      
       objects.push(mesh);
+    }
+    for (let i = 0; i < count; i++) {
+    var textDiv = document.createElement( 'div' );
+    var textLine = document.createElement( 'div' );
+    var textP = document.createElement("p")
+    // textP.textContent = titleTab[i];
+    var el = textP
+    var fx = new TextScramble(el)
+    fx.setText(titleTab[i])
+    textDiv.appendChild(textP)
+    textDiv.appendChild(textLine)
+    textDiv.setAttribute("id", "textDiv")
+    textLine.setAttribute("id", "textLine")
+    textP.setAttribute("id", "textP")
+    var textLabel = new CSS2DObject( textDiv );
+    textLabel.position.set( 0,2.5,0);
+    scene.add( textLabel );
+    texts.push(textLabel)
+
     }
 
     window.addEventListener('resize', function() {
@@ -203,59 +279,7 @@ class App extends React.Component {
     const rectLightHelper6 = new RectAreaLightHelper(rectLight6);
     rectLight6.add(rectLightHelper6);
 
-    class TextScramble {
-      constructor(el) {
-        this.el = el
-        this.chars = '!<>-_\\/[]{}—=+*^?#________'
-        this.update = this.update.bind(this)
-      }
-      setText(newText) {
-        const oldText = this.el.innerText
-        const length = newText.length
-        const promise = new Promise((resolve) => this.resolve = resolve)
-        this.queue = []
-        for (let i = 0; i < length; i++) {
-          const from = oldText[i] || ''
-          const to = newText[i] || ''
-          const start = Math.floor(Math.random() * 40)
-          const end = start + Math.floor(Math.random() * 40)
-          this.queue.push({ from, to, start, end })
-        }
-        cancelAnimationFrame(this.frameRequest)
-        this.frame = 0
-        this.update()
-        return promise
-      }
-      update() {
-        let output = ''
-        let complete = 0
-        for (let i = 0, n = this.queue.length; i < n; i++) {
-          let { from, to, start, end, char } = this.queue[i]
-          if (this.frame >= end) {
-            complete++
-            output += to
-          } else if (this.frame >= start) {
-            if (!char || Math.random() < 0.28) {
-              char = this.randomChar()
-              this.queue[i].char = char
-            }
-            output += `<span class="dud">${char}</span>`
-          } else {
-            output += from
-          }
-        }
-        this.el.innerHTML = output
-        if (complete === this.queue.length) {
-          this.resolve()
-        } else {
-          this.frameRequest = requestAnimationFrame(this.update)
-          this.frame += 0.6
-        }
-      }
-      randomChar() {
-        return this.chars[Math.floor(Math.random() * this.chars.length)]
-      }
-    }
+
     
 
 
@@ -263,6 +287,7 @@ class App extends React.Component {
       if (document.getElementById("divText") != null) {
         document.getElementById("divText").remove()
         document.getElementById("btnBack").style.display = "none"
+        document.getElementById("divPortfolio").remove()
       }
       var divText = document.createElement("div")
       divText.setAttribute("id", "divText")
@@ -274,14 +299,30 @@ class App extends React.Component {
       pDesc.innerHTML = desc
       var btnStart = document.createElement('button')
       btnStart.setAttribute("id", "btnStart")
-      const el = btnStart
-      const fx = new TextScramble(el)
-        fx.setText("LANCER LE PROGRAMME")
+      el = btnStart
+      fx = new TextScramble(el)
+      fx.setText("LANCER LE PROGRAMME")
       container.appendChild(divText)
       divText.appendChild(pTitle)
       divText.appendChild(pDesc)
       divText.appendChild(btnStart)
-
+      //photoPortfolio
+      var divPortfolio =  document.createElement("div")
+      divPortfolio.setAttribute("id", "divPortfolio")
+      var line = document.createElement("div")
+      line.setAttribute("id", "line")
+      divPortfolio.appendChild(line)
+      var carrousselImage = document.createElement("div")
+      carrousselImage.setAttribute("id", "carrousselImage")
+      divPortfolio.appendChild(carrousselImage)
+      var img = document.createElement("img")
+      for (let i = 0; i < nbImg; i++){
+        img.src = imagesTab[id][i]
+        img.setAttribute("id", "img")
+        carrousselImage.appendChild(img)
+        img = document.createElement("img")
+      }
+      container.appendChild(divPortfolio)
       //btn retour
       var btnBack =document.getElementById("btnBack")
       btnBack.style.display = "block"
@@ -297,6 +338,7 @@ class App extends React.Component {
     function onbtnBackClick() {
       document.getElementById("divText").remove()
       document.getElementById("btnBack").style.display = "none"
+      document.getElementById("divPortfolio").remove()
       zoomOut()
     }
 
@@ -384,7 +426,7 @@ class App extends React.Component {
 
     var mouse = new THREE.Vector2();
     var raycaster = new THREE.Raycaster();
-    renderer.domElement.addEventListener('click', onClick, false);
+    labelRenderer.domElement.addEventListener('click', onClick, false);
     function onClick(event) {
       event.preventDefault();
 
@@ -398,7 +440,7 @@ class App extends React.Component {
       if (intersects.length > 0 ) {
       
         var object = intersects[0].object;
-        console.log(object);
+        
         if (object.id> 10 && object.id < 16) {
           
           focusProject(object)
@@ -406,14 +448,17 @@ class App extends React.Component {
         }
       }
 
-      renderer.render(scene, camera);
+      labelRenderer.render(scene, camera);
     }
-    
+
     function animate() {
       
       requestAnimationFrame(animate);
       rotationAnim()
+      labelRenderer.render( scene, camera );
       renderer.render(scene, camera);
+      
+
     }
     var u = 0
 
@@ -429,6 +474,8 @@ class App extends React.Component {
         if (positionAnimCheck == true) {
           object.position.x = Math.cos(t_val[i] + u) * 3;
           object.position.z = Math.sin(t_val[i] + u) * 3;
+          texts[i].position.x = object.position.x
+          texts[i].position.z = object.position.z 
           // textObjects[i].position.set(object.position.x+0.75, object.position.y+0.5, object.position.z)
         }
         i += 1
@@ -446,13 +493,17 @@ class App extends React.Component {
         setTimeout(function() {
           speed = 0.008
           zoomOnObject(project)
-          createDESC(titleTab[project.id - 11], descTab[project.id - 11], (project.id - 11))
+          setTimeout(function() {
+            createDESC(titleTab[project.id - 11], descTab[project.id - 11], (project.id - 11))
+            }, 1000)
         }, 700);
 
       }
       else{
         zoomOnObject(project)
+        setTimeout(function() {
         createDESC(titleTab[project.id - 11], descTab[project.id - 11], (project.id - 11))
+        }, 1000)
       }
     
       

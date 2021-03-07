@@ -2896,6 +2896,11 @@
   "resolved" "https://registry.npmjs.org/bootstrap/-/bootstrap-4.6.0.tgz"
   "version" "4.6.0"
 
+"bower@^1.8.12":
+  "integrity" "sha512-u1xy9SrwwoPlgjuHNjhV+YUPVdqyBj2ALBxuzeIUKXaPI2i2xypGgxqXkuHcITGdi5yBj5JuXgyMvgiWiS1S3Q=="
+  "resolved" "https://registry.npmjs.org/bower/-/bower-1.8.12.tgz"
+  "version" "1.8.12"
+
 "brace-expansion@^1.1.7":
   "integrity" "sha512-iCuPHDFgrHX7H2vEI/5xpz07zSHB00TpugqhmYtVmMO6518mCuRMoOYFldEBl0g187ufozdaHgWKcYFb61qGiA=="
   "resolved" "https://registry.yarnpkg.com/brace-expansion/-/brace-expansion-1.1.11.tgz"
@@ -11295,6 +11300,11 @@
   "integrity" "sha512-7rIRO23jVKWcAPFdW/HREU2NZMGWPBZ4XwEMt0Ak0jwLUKVJhcKM55eCBWyGZq/KiQbeo1IeuAoo/9l2dzhTXA=="
   "resolved" "https://registry.npmjs.org/three/-/three-0.125.2.tgz"
   "version" "0.125.2"
+
+"threex@^1.0.0":
+  "integrity" "sha1-yFBX1Rm/IBQQumRBjOSIp4z2Dso="
+  "resolved" "https://registry.npmjs.org/threex/-/threex-1.0.0.tgz"
+  "version" "1.0.0"
 
 "throat@^5.0.0":
   "integrity" "sha512-fcwX4mndzpLQKBS1DVYhGAcYaYt7vsHNIvQV+WXMvnow5cgjPphq5CaayLaGsjRdSCKZFNGt7/GYAuXaNOiYCA=="
